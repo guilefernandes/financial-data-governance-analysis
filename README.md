@@ -53,47 +53,66 @@ extraídas dos relatórios. Ela ajuda a comparar perfis e visualizar possíveis
 agrupamentos; as cores representam o perfil de negócio (PC2), não rótulos de
 clusters.
 
-![Mapa de maturidade de governança de dados](00.g%20Mapa%20de%20Maturidade%20de%20Governan%C3%A7a%20de%20Dados.png)
+![Mapa de maturidade de governança de dados](06.graficos/06.b%20Mapa%20de%20Maturidade%20de%20Governan%C3%A7a%20de%20Dados.png)
 
 ### Maturidade de governança e desempenho financeiro
 
 O gráfico compara o ISM com o lucro anual; a cor representa o ROE e a linha
 vermelha mostra a tendência reportada no estudo.
 
-![Maturidade de governança versus desempenho financeiro](00.g%20Mapa%20de%20Maturidade%20de%20Governan%C3%A7a%20vs.%20Performance%20Financeira.png)
+![Maturidade de governança versus desempenho financeiro](06.graficos/06.c%20Mapa%20de%20Maturidade%20de%20Governan%C3%A7a%20vs.%20Performance%20Financeira.png)
 
 ## Estrutura dos arquivos
 
-Os prefixos organizam os materiais por etapa:
+Os prefixos numéricos organizam os materiais por etapa:
 
-- `00.a` — notebook principal de desenvolvimento;
-- `00.b` — PDFs do ranking de reclamações do BCB e CSV de indicadores
-  financeiros e institucionais compilados;
-- `00.c` — bases do ranking de reclamações do Banco Central;
-- `00.d` — tabela de irregularidades regulatórias do Banco Central;
-- `00.e` — referências sobre governança de dados e regulação; inclui uma
-  apresentação do BCB sobre autorregulação bancária e a publicação BCBS 239;
-  a obra DAMA-DMBOK não está incluída;
-- `00.f` — relatórios anuais integrados usados na análise; os PDFs são fontes
-  de terceiros e não são versionados. O inventário em `docs/` mantém os links
-  oficiais para consulta e obtenção local;
-- `00.g` — diagramas e visualizações;
-- `00.h` — base consolidada gerada pela análise.
-
-Além dos materiais identificados por prefixo, o repositório inclui:
-
-- `dashboard/app.py` — painel interativo em Streamlit, descrito adiante;
+- `00.requisitos/` — dependências do notebook (`requirements-colab.txt`) e do
+  painel (`requirements-streamlit.txt`);
+- `01.códigos/` — notebook principal de desenvolvimento
+  (`01.a Código para desenvolvimento do trabalho de conclusão de curso.ipynb`);
+- `02.indicadores/` — CSV de indicadores financeiros e institucionais
+  compilados (`02.a Lista dos principais indicadores por instituicao financeira.csv`);
+- `03.framework/` — referências sobre governança de dados e regulação
+  (`03.a` — publicação BCBS 239; `03.b` — obra DAMA-DMBOK); materiais de
+  terceiros incluídos para uso acadêmico (ver "Licença");
+- `04.reclamacoes/` — PDFs do ranking de reclamações do BCB (`04.a`–`04.c`) e
+  bases do Banco Central (`04.d`–`04.f`), incluindo a tabela de irregularidades
+  regulatórias (`04.g`);
+- `05.relatorios/` — relatórios anuais integrados das 35 instituições
+  (`05.01`–`05.35`), versionados para reprodução da análise; o inventário em
+  `09.docs/` mantém os links oficiais, as datas de verificação e as ressalvas
+  de uso de cada fonte;
+- `06.graficos/` — diagramas e visualizações (`06.a`–`06.h`);
+- `07.outputs/` — base consolidada gerada pela análise (`07.a Relatório Anual
+  Integrado TCC.csv`);
+- `08.dashboard/` — painel interativo em Streamlit (`app.py`), descrito adiante;
+- `09.docs/` — inventário dos relatórios anuais (`fontes-relatorios-anuais.csv`)
+  e o PDF do trabalho final (`tcc-final-redigido.pdf`);
 - `.streamlit/config.toml` — configurações visuais e de servidor do painel;
-- `requirements-streamlit.txt` — dependência do painel interativo;
-- `requirements-colab.txt` — dependências diretas do notebook, registradas na
-  execução de referência;
-- `docs/` — inventário dos relatórios anuais e o PDF do trabalho final;
+- `.vscode/` — configurações locais do editor, ignoradas pelo Git;
 - `LICENSE` — licença MIT do código do notebook.
+
+### Nomes esperados pelo notebook
+
+O notebook foi desenvolvido no Google Colab e referencia os arquivos com nomes
+fixos em `/content/`, anteriores a esta organização em pastas. Ao enviar os
+arquivos para o Colab, renomeie-os para o nome esperado pelo notebook:
+
+| Arquivo no repositório | Nome usado pelo notebook (`/content/`) |
+| --- | --- |
+| `02.indicadores/02.a Lista dos principais indicadores por instituicao financeira.csv` | `00.b Lista dos principais indicadores por instituicao financeira.csv` |
+| `03.framework/03.a Relatório BCBS Basel Committee on Banking Supervision.pdf` | `02.a Relatório BCBS Basel Committee on Banking Supervision.pdf` |
+| `03.framework/03.b Relatório DAMA Dmbok 2nd Edition.pdf` | `02.b Relatório DAMA Dmbok 2nd Edition.pdf` |
+| `04.reclamacoes/04.d Reclamacoes e irregularidades por instituicao financeira.csv` | `03.d Reclamacoes e irregularidades por instituicao financeira.csv` |
+| `04.reclamacoes/04.e Reclamacoes e quantidades de clientes por instituicao.csv` | `03.e Reclamacoes e quantidades de clientes por instituicao.csv` |
+| `04.reclamacoes/04.g Tabela de irregularidades.csv` | `03.g Tabela de irregularidades.csv` |
+| `05.relatorios/05.01`–`05.35` — relatórios anuais | `04.01`–`04.35` — o notebook busca o padrão `04.*.pdf` |
+| `07.outputs/07.a Relatório Anual Integrado TCC.csv` — saída da análise | gravado pelo notebook como `06.a Relatório Anual Integrado TCC.csv` |
 
 ## Trabalho completo
 
 Para leitura, consulte o [PDF do trabalho final — versão com dados de contato
-pessoais removidos](docs/tcc-final-redigido.pdf). O documento mantém o conteúdo
+pessoais removidos](09.docs/tcc-final-redigido.pdf). O documento mantém o conteúdo
 do trabalho, mas suprime os endereços e e-mails da capa e remove os metadados
 pessoais do PDF. Os arquivos originais permanecem fora desta pasta.
 
@@ -105,37 +124,38 @@ condições de uso de cada fonte.
 ## Como executar
 
 O notebook principal é
-[`00.a Código para desenvolvimento do trabalho de conclusão.ipynb`](00.a%20C%C3%B3digo%20para%20desenvolvimento%20do%20trabalho%20de%20conclus%C3%A3o.ipynb).
+[`01.a Código para desenvolvimento do trabalho de conclusão de curso.ipynb`](01.c%C3%B3digos/01.a%20C%C3%B3digo%20para%20desenvolvimento%20do%20trabalho%20de%20conclus%C3%A3o%20de%20curso.ipynb).
 Ele foi desenvolvido em Python no Google Colab e deve ser executado célula a
 célula, em ordem.
 
 1. Abra o notebook no Google Colab ou em um ambiente Jupyter.
-2. Disponibilize no ambiente os arquivos `00.b`–`00.d` e os PDFs das
-   instituições referenciados pelo notebook. As bases e os PDFs de `00.b`–`00.d`
-   e os relatórios institucionais não são distribuídos neste repositório.
-   Consulte as fontes oficiais na seção abaixo, baixe ou prepare os arquivos
-   localmente na pasta raiz, usando os nomes esperados pelo notebook. Para os
-   relatórios, use também os links de `docs/fontes-relatorios-anuais.csv`.
-3. Disponibilize também `requirements-colab.txt` no ambiente e instale as
-   dependências executando `!pip install -r requirements-colab.txt`.
+2. Os arquivos de entrada estão neste repositório: os CSVs de `04.reclamacoes/`
+   (`04.d`–`04.e` e `04.g`), o CSV de `02.indicadores/`, os PDFs de
+   `03.framework/` e os relatórios de `05.relatorios/`. No Colab, envie-os ao
+   ambiente com os nomes esperados pelo notebook (mapeamento na seção "Nomes
+   esperados pelo notebook"). As fontes oficiais estão registradas na seção
+   abaixo e, para os relatórios, também em
+   `09.docs/fontes-relatorios-anuais.csv`.
+3. Disponibilize também `00.requisitos/requirements-colab.txt` no ambiente e
+   instale as dependências executando `!pip install -r requirements-colab.txt`.
 4. Execute as células do notebook na ordem apresentada. O notebook não instala
    os pacotes Python; a instalação é uma etapa separada.
 
 ### Painel interativo com Streamlit
 
-O painel em `dashboard/app.py` reúne os gráficos finais do TCC em quatro abas
+O painel em `08.dashboard/app.py` reúne os gráficos finais do TCC em quatro abas
 — "Sobre o estudo", "Maturidade em governança de dados", "Vs. Desempenho
 financeiro" e "Vs. Reclamações" —, com contexto e ressalvas de interpretação.
-Ele apenas reutiliza as imagens `00.g` já geradas pela análise, lidas a partir
-da raiz do projeto; o painel não reexecuta o processamento dos relatórios nem
+Ele apenas reutiliza as imagens `06.graficos/06.a`–`06.h` já geradas pela análise;
+o painel não reexecuta o processamento dos relatórios nem
 os modelos. Se um gráfico não for encontrado, o painel exibe uma mensagem com o
 caminho esperado em vez de falhar.
 
 Na pasta raiz deste projeto, instale a dependência do painel e inicie o app:
 
 ```bash
-pip install -r requirements-streamlit.txt
-streamlit run dashboard/app.py
+pip install -r 00.requisitos/requirements-streamlit.txt
+streamlit run 08.dashboard/app.py
 ```
 
 As configurações visuais e de servidor do Streamlit ficam em
@@ -144,17 +164,19 @@ devem ser guardadas em `.streamlit/secrets.toml`, que é ignorado pelo Git.
 
 ### Arquivos de entrada e versões
 
-O notebook lê diretamente os arquivos abaixo. Os CSVs do BCB presentes no
-projeto foram conferidos e contêm dados de **2025, 4º trimestre**:
+O notebook lê diretamente os quatro arquivos de entrada abaixo; no repositório
+eles estão com os nomes atuais indicados (no Colab, use os nomes mapeados na
+seção "Nomes esperados pelo notebook"). Os CSVs do BCB presentes no projeto
+foram conferidos e contêm dados de **2025, 4º trimestre**:
 
-| Arquivo esperado na raiz | Necessário na execução atual? | Versão / período identificado | Fonte e observações |
+| Arquivo no repositório | Necessário na execução atual? | Versão / período identificado | Fonte e observações |
 | --- | --- | --- | --- |
-| `00.c Reclamacoes e quantidades de clientes por instituicao.csv` | Sim | 2025, 4º trimestre | [Conjunto de dados do BCB](https://dadosabertos.bcb.gov.br/dataset/ranking-de-instituicoes-por-indice-de-reclamacoes); selecionar a versão histórica correspondente ao período. |
-| `00.c Reclamacoes e irregularidades por instituicao financeira.csv` | Sim | 2025, 4º trimestre | Mesmo conjunto de dados do BCB; selecionar a versão histórica correspondente ao período. |
-| `00.d Tabela de irregularidades.csv` | Sim | 2025, 4º trimestre | [Rankings do BCB](https://www.bcb.gov.br/estabilidadefinanceira/rankingsbc); obter a tabela de irregularidades do mesmo período. |
-| `00.b Lista dos principais indicadores por instituicao financeira.csv` | Sim | Compilação com bases de referência distintas, detalhadas abaixo | Base compilada para o estudo. A planilha não contém fontes nem datas por linha; períodos e fontes abaixo foram identificados nos registros usados para compilar os dados e não substituem uma trilha de auditoria valor a valor. |
+| `04.reclamacoes/04.e Reclamacoes e quantidades de clientes por instituicao.csv` | Sim | 2025, 4º trimestre | [Conjunto de dados do BCB](https://dadosabertos.bcb.gov.br/dataset/ranking-de-instituicoes-por-indice-de-reclamacoes); selecionar a versão histórica correspondente ao período. |
+| `04.reclamacoes/04.d Reclamacoes e irregularidades por instituicao financeira.csv` | Sim | 2025, 4º trimestre | Mesmo conjunto de dados do BCB; selecionar a versão histórica correspondente ao período. |
+| `04.reclamacoes/04.g Tabela de irregularidades.csv` | Sim | 2025, 4º trimestre | [Rankings do BCB](https://www.bcb.gov.br/estabilidadefinanceira/rankingsbc); obter a tabela de irregularidades do mesmo período. |
+| `02.indicadores/02.a Lista dos principais indicadores por instituicao financeira.csv` | Sim | Compilação com bases de referência distintas, detalhadas abaixo | Base compilada para o estudo. A planilha não contém fontes nem datas por linha; períodos e fontes abaixo foram identificados nos registros usados para compilar os dados e não substituem uma trilha de auditoria valor a valor. |
 
-Para o CSV `00.b` de indicadores, as referências identificadas são:
+Para o CSV `02.a` de indicadores, as referências identificadas são:
 
 | Indicadores | Fonte identificada | Data-base identificada |
 | --- | --- | --- |
@@ -168,23 +190,24 @@ compilação. Como o CSV não associa cada valor à sua fonte primária, documen
 data de consulta e cálculo, trate-as como referências identificadas para o
 conjunto, não como verificação independente de cada célula.
 
-Há também arquivos locais que não são lidos pelo notebook atual: `00.c
+Há também arquivos locais que não são lidos pelo notebook atual: `04.reclamacoes/04.f
 Reclamacoes por instituicao financeira e conglomerado.csv` (também referente a
-2025, 4º trimestre), os PDFs de ranking `00.b` e os PDFs de referência `00.e`.
-Eles podem servir para consulta, mas não substituem os quatro arquivos de
-entrada listados acima. Os relatórios institucionais `00.f` usados pelo
-notebook devem ser obtidos conforme `docs/fontes-relatorios-anuais.csv`; use os
-nomes de arquivo esperados pelo notebook.
+2025, 4º trimestre) e os PDFs de ranking `04.a`–`04.c`. Eles podem servir para
+consulta, mas não substituem os quatro arquivos de entrada listados acima. Os
+relatórios institucionais `05.01`–`05.35` usados pelo notebook estão em
+`05.relatorios/`, com as fontes registradas em
+`09.docs/fontes-relatorios-anuais.csv`; no Colab, renomeie-os para os nomes
+de arquivo esperados pelo notebook.
 
 Para repetir os resultados com os mesmos dados, não substitua os arquivos por
 uma versão mais recente: preserve os períodos indicados e confira o cabeçalho
 e o conteúdo após obter cada arquivo. Os períodos do BCB podem ser
-identificados pelas colunas `Ano` e `Trimestre`. Note que o CSV `00.b` combina
+identificados pelas colunas `Ano` e `Trimestre`. Note que o CSV `02.a` combina
 dados de reclamações do 4º trimestre de 2024 com outras métricas financeiras
-de exercício 2024 ou de início de 2025, enquanto os arquivos `00.c` e `00.d`
+de exercício 2024 ou de início de 2025, enquanto os arquivos `04.d` / `04.e` e `04.g`
 incluídos aqui são do 4º trimestre de 2025; portanto, essas bases não
 representam todas a mesma data de observação. O ranking de reclamações do
-4º trimestre de 2025 não estava disponível quando os indicadores de `00.b`
+4º trimestre de 2025 não estava disponível quando os indicadores de `02.a`
 foram compilados; por isso, para esse CSV foi usado o ranking de 2024. As
 fontes consultadas para a compilação incluíram o BCB, os sites das instituições
 e a Febraban.
@@ -198,7 +221,7 @@ as fontes primárias vinculadas a cada linha.
 
 O notebook foi testado com sucesso pelo autor no Google Colab. O ambiente
 informado nessa execução foi Python 3.13.15, com as versões das dependências
-diretas registradas em [`requirements-colab.txt`](requirements-colab.txt). O
+diretas registradas em [`requirements-colab.txt`](00.requisitos/requirements-colab.txt). O
 notebook usa caminhos absolutos como `/content/...`, próprios do Google Colab;
 para executá-lo localmente, será necessário adaptar os caminhos dos arquivos.
 O arquivo de dependências não fixa todas as dependências transitivas nem a
@@ -206,8 +229,9 @@ imagem/runtime do Colab, portanto uma reprodução bit a bit não é garantida.
 Para reproduzir a análise, mantenha também os arquivos de entrada e os períodos
 de dados descritos acima.
 
-A execução gera `00.h Relatório Anual Integrado TCC.csv` no diretório de
-trabalho.
+A execução gera o CSV consolidado versionado como `07.outputs/07.a Relatório
+Anual Integrado TCC.csv` no diretório de trabalho (o notebook o grava como
+`06.a Relatório Anual Integrado TCC.csv`).
 
 ## Fontes e distribuição
 
@@ -216,28 +240,30 @@ esses dados estiverem disponíveis:
 
 | Material | Fonte | Referência |
 | --- | --- | --- |
-| CSVs de reclamações e clientes (`00.c`) | Banco Central do Brasil (BCB) | Os três arquivos CSV foram obtidos do conjunto [Ranking de Instituições por Índice de Reclamações](https://dadosabertos.bcb.gov.br/dataset/ranking-de-instituicoes-por-indice-de-reclamacoes). Confira o período ao obter uma versão atualizada. |
-| PDFs do ranking de reclamações (`00.b`) e tabela de irregularidades (`00.d`) | Banco Central do Brasil (BCB) | Consulte a [página oficial dos rankings do Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/rankingsbc) e selecione o período correspondente. |
-| Indicadores financeiros e institucionais (`00.b`) | Instituições financeiras individualmente | Os indicadores foram coletados nas fontes oficiais de cada banco, como demonstrações financeiras e páginas de relações com investidores. |
+| CSVs de reclamações e clientes (`04.d`–`04.f`) | Banco Central do Brasil (BCB) | Os três arquivos CSV foram obtidos do conjunto [Ranking de Instituições por Índice de Reclamações](https://dadosabertos.bcb.gov.br/dataset/ranking-de-instituicoes-por-indice-de-reclamacoes). Confira o período ao obter uma versão atualizada. |
+| PDFs do ranking de reclamações (`04.a`–`04.c`) e tabela de irregularidades (`04.g`) | Banco Central do Brasil (BCB) | Consulte a [página oficial dos rankings do Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/rankingsbc) e selecione o período correspondente. |
+| Indicadores financeiros e institucionais (`02.a`) | Instituições financeiras individualmente | Os indicadores foram coletados nas fontes oficiais de cada banco, como demonstrações financeiras e páginas de relações com investidores. |
 | Material de referência sobre autorregulação bancária | Banco Central do Brasil (BCB), sobre a autorregulação da Febraban | [Apresentação “Autorregulação Bancária Febraban”, do diretor Isaac Sidney](https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/Autorregula%C3%A7%C3%A3o%20Banc%C3%A1ria%20Febraban%20-%20Diretor%20Isaac%20Sidney.pdf), hospedada no site do BCB. |
-| Principles for Effective Risk Data Aggregation and Risk Reporting (BCBS 239) | Basel Committee on Banking Supervision / Bank for International Settlements | [Publicação oficial do BIS](https://www.bis.org/publ/bcbs239.htm); a cópia PDF local não é distribuída, mas no link está disponível para download da versão. |
-| Relatórios anuais integrados (`00.f`) | Instituições financeiras identificadas no inventário | Os PDFs não são distribuídos neste repositório. O [inventário por arquivo](docs/fontes-relatorios-anuais.csv) registra o portal oficial, a data de verificação e os links. As observações identificam referências complementares que não correspondem ao relatório integrado do ano listado. |
-| Gráficos e base consolidada (`00.g`–`00.h`) | Resultados deste projeto | Produzidos pelo notebook deste projeto a partir dos dados e documentos identificados acima. |
+| Principles for Effective Risk Data Aggregation and Risk Reporting (BCBS 239) | Basel Committee on Banking Supervision / Bank for International Settlements | [Publicação oficial do BIS](https://www.bis.org/publ/bcbs239.htm); a cópia PDF local (`03.framework/03.a`) está incluída para uso acadêmico, e a versão oficial está disponível no link. |
+| Relatórios anuais integrados (`05.01`–`05.35`) | Instituições financeiras identificadas no inventário | Os PDFs estão versionados neste repositório para reprodução da análise. O [inventário por arquivo](09.docs/fontes-relatorios-anuais.csv) registra o portal oficial, a data de verificação e os links. As observações identificam referências complementares que não correspondem ao relatório integrado do ano listado. |
+| Gráficos e base consolidada (`06.a`–`06.h` / `07.a`) | Resultados deste projeto | Produzidos pelo notebook deste projeto a partir dos dados e documentos identificados acima. |
 
-As bases do BCB são públicas, mas os arquivos locais `00.b`–`00.d` (CSVs e
-PDFs) ficam fora do Git; consulte os portais oficiais para obter os dados e
-confira o período antes de reutilizá-los. Os relatórios anuais estão
-disponíveis nas instituições emissoras, mas isso não torna automaticamente
-irrestrita a redistribuição de cada documento. Por isso, os PDFs dos
-relatórios institucionais também ficam fora do Git; consulte os links do
-inventário e as condições de uso de cada fonte. O inventário reúne as
-referências diretas e complementares e registra as ressalvas sobre o tipo e o
-ano do documento. A data registrada é a verificação do portal oficial.
+As bases do BCB são públicas e os arquivos `02.a`, `04.d`–`04.g` e os PDFs de
+ranking `04.a`–`04.c` estão versionados neste repositório para reprodução da
+análise; consulte os portais oficiais para obter versões atualizadas e confira
+o período antes de reutilizá-los. Os relatórios anuais estão disponíveis nas
+instituições emissoras, mas isso não torna automaticamente irrestrita a
+redistribuição de cada documento; os PDFs são incluídos aqui para uso
+acadêmico do TCC. Consulte os links do inventário e as condições de uso de
+cada fonte. O inventário reúne as referências diretas e complementares e
+registra as ressalvas sobre o tipo e o ano do documento. A data registrada é
+a verificação do portal oficial.
 
-O PDF do DAMA-DMBOK e a cópia local da publicação BCBS 239 não são
-versionados. Para consultar a apresentação do BCB sobre autorregulação e a
-publicação BCBS 239, use os links indicados acima; para o DAMA-DMBOK, consulte
-a fonte e as condições de acesso do editor.
+Os PDFs do DAMA-DMBOK e da publicação BCBS 239 estão em `03.framework/`,
+incluídos para uso acadêmico do TCC e não cobertos pela licença MIT deste
+repositório. Para usos outros, consulte as condições de acesso do editor e a
+fonte oficial do BIS; a apresentação do BCB sobre autorregulação permanece
+disponível pelo link indicado acima.
 
 ## Estado e limitações
 
@@ -257,3 +283,6 @@ O código-fonte original nas células Python do notebook está sob a licença
 os resultados gerados, as imagens, os diagramas, os gráficos nem os materiais
 de terceiros. A licença não concede direitos sobre esses itens; consulte as
 condições próprias de cada fonte antes de reutilizá-los ou redistribuí-los.
+Os materiais de terceiros (PDFs de frameworks, relatórios institucionais e
+bases de dados) estão incluídos no repositório apenas para fins acadêmicos e
+de reprodução da análise; essa inclusão não amplia os direitos sobre eles.

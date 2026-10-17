@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -47,11 +48,25 @@ st.caption(
     "neurais · TCC do MBA USP/ESALQ, 2026"
 )
 
+def caminho_projeto(relativo: str) -> Path:
+    r"""Resolve um caminho a partir da raiz do projeto.
+
+    Caminhos com 260 caracteres ou mais exigem o prefixo estendido ``\\?\``
+    no Windows para que arquivos possam ser abertos.
+    """
+    caminho = PROJECT_DIR / relativo
+    if os.name == "nt" and len(str(caminho)) >= 260:
+        return Path("\\\\?\\" + str(caminho))
+    return caminho
+
+
 def mostrar_grafico(nome_arquivo: str, descricao: str) -> None:
-    caminho = PROJECT_DIR / nome_arquivo
+    caminho = caminho_projeto(nome_arquivo)
     if not caminho.is_file():
         st.error(f"Não foi possível encontrar o gráfico: {nome_arquivo}")
-        st.caption(f"Local esperado: {caminho}")
+        st.caption(
+            f"Local esperado: {str(caminho).removeprefix('\\\\?\\')}"
+        )
         return
 
     st.caption(descricao)
@@ -103,7 +118,7 @@ with aba_sobre:
 
 with aba_maturidade:
     mostrar_grafico(
-        "00.g Mapa de Maturidade de Governança de Dados clean.png",
+        "06.graficos/06.a Mapa de Maturidade de Governança de Dados clean.png",
         "A projeção compara as instituições segundo o ISM e dimensões "
         "semânticas extraídas dos relatórios. As cores representam o perfil "
         "de negócio (PC2), não rótulos de clusters.",
@@ -111,7 +126,7 @@ with aba_maturidade:
 
 with aba_desempenho:
     mostrar_grafico(
-        "00.g Mapa de Maturidade de Governança vs. Performance Financeira.png",
+        "06.graficos/06.c Mapa de Maturidade de Governança vs. Performance Financeira.png",
         "O gráfico compara o ISM com o lucro anual. As cores representam "
         "o ROE e a linha vermelha mostra a tendência reportada no estudo. "
         "A associação não demonstra causalidade.",
@@ -119,7 +134,7 @@ with aba_desempenho:
 
 with aba_reclamacoes:
     mostrar_grafico(
-        "00.g Mapa de Maturidade de Governança vs. Índice de Reclamações.png",
+        "06.graficos/06.d Mapa de Maturidade de Governança vs. Índice de Reclamações.png",
         "A correlação foi descrita como fraca e não significante, apesar da "
         "maior frequência reportada para instituições com ISM abaixo de 0,15.",
     )

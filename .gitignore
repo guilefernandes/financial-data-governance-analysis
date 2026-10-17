@@ -14,21 +14,9 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Livros de terceiros sem permissão de redistribuição confirmada
-/00.e Relatório DAMA Dmbok 2nd Edition.pdf
-/00.e Relatório BCBS Basel Committee on Banking Supervision.pdf
-/00.c Relatório Anual da Autorregulação Bancária.PDF
-/00.e Relatório Anual da Autorregulação Bancária (Febraban).pdf
-
-# Relatórios institucionais usados como fontes; manter apenas os links no Git
-/00.f Relatório Anual Integrado*.pdf
-
-# Bases de indicadores e reclamações; manter apenas as referências no Git
-/00.b*.csv
-/00.c*.csv
-/00.d*.csv
-/00.b*.pdf
-/00.b*.PDF
+# Materiais de dados e de terceiros (CSVs, PDFs de frameworks, relatórios
+# institucionais) são versionados por decisão do autor; ver as seções
+# "Fontes e distribuição" e "Licença" do README.md.
 
 # Configurações locais do editor
 .vscode/

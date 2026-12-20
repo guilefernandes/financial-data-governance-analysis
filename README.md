@@ -69,12 +69,10 @@ Os prefixos numéricos organizam os materiais por etapa:
 
 - `00.requisitos/` — dependências do notebook (`requirements-colab.txt`) e do
   painel (`requirements-streamlit.txt`);
-- `01.códigos/` — notebooks de desenvolvimento:
-  - `01.b Código TCC — Reordenado.ipynb` *(recomendado)*: versão limpa e
-    reordenada em **6 fases (CRISP-DM)**, sem `TensorFlow` ocioso, sem gráficos
-    duplicados e com detecção automática de `BASE_DIR` (Google Drive ou `/content/`);
-  - `01.a Código para desenvolvimento do trabalho de conclusão de curso.ipynb`:
-    versão original de desenvolvimento (mantida como histórico/backup);
+- `01.códigos/` — notebook principal finalizado
+  (`01.a Código finalizado do trabalho de conclusão de curso.ipynb`),
+  estruturado em **6 fases (CRISP-DM)**, com detecção automática de `BASE_DIR`
+  (Google Drive ou `/content/`);
 - `02.indicadores/` — CSV de indicadores financeiros e institucionais
   compilados (`02.a Lista dos principais indicadores por instituicao financeira.csv`);
 - `03.framework/` — referências sobre governança de dados e regulação
@@ -97,9 +95,9 @@ Os prefixos numéricos organizam os materiais por etapa:
 - `.vscode/` — configurações locais do editor, ignoradas pelo Git;
 - `LICENSE` — licença MIT do código do notebook.
 
-### Execução no Google Colab (`01.b`)
+### Execução no Google Colab
 
-O notebook `01.b Código TCC — Reordenado.ipynb` usa diretamente os nomes atuais
+O notebook `01.a Código finalizado do trabalho de conclusão de curso.ipynb` usa diretamente os nomes atuais
 dos arquivos do repositório (`02.a`, `03.a`, `03.b`, `04.d`, `04.e`, `04.g` e
 `05.01`–`05.35`) e detecta automaticamente a pasta `Colab Notebooks/Projetos/Dados`
 no Google Drive (`Colab Notebooks/Projetos/01.Projeto de Governança de Dados/Dados`, com fallback para `/content/`), eliminando a necessidade de

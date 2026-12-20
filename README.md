@@ -102,7 +102,7 @@ Os prefixos numéricos organizam os materiais por etapa:
 O notebook `01.b Código TCC — Reordenado.ipynb` usa diretamente os nomes atuais
 dos arquivos do repositório (`02.a`, `03.a`, `03.b`, `04.d`, `04.e`, `04.g` e
 `05.01`–`05.35`) e detecta automaticamente a pasta `Colab Notebooks/Projetos/Dados`
-no Google Drive (com fallback para `/content/`), eliminando a necessidade de
+no Google Drive (`Colab Notebooks/Projetos/01.Projeto de Governança de Dados/Dados`, com fallback para `/content/`), eliminando a necessidade de
 renomear arquivos manualmente.
 
 ## Trabalho completo

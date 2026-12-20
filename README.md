@@ -25,8 +25,9 @@ Para isso, o trabalho:
   DAMA-DMBOK e BCBS 239, com dimensões de processos e estrutura (40%) e de
   conformidade e risco (60%);
 - representa o conteúdo dos relatórios com embeddings do modelo
-  `paraphrase-multilingual-MiniLM-L12-v2` e explora comparação semântica por
-  meio de uma rede neural siamesa;
+  `paraphrase-multilingual-MiniLM-L12-v2` (com *chunking*) e realiza comparação
+  semântica direta via **similaridade de cosseno** (versão otimizada em `01.b`,
+  substituindo a rede neural siamesa explorada inicialmente);
 - utiliza análise de componentes principais (PCA), agrupamentos e análises de
   correlação para comparar perfis entre instituições.
 
@@ -68,8 +69,12 @@ Os prefixos numéricos organizam os materiais por etapa:
 
 - `00.requisitos/` — dependências do notebook (`requirements-colab.txt`) e do
   painel (`requirements-streamlit.txt`);
-- `01.códigos/` — notebook principal de desenvolvimento
-  (`01.a Código para desenvolvimento do trabalho de conclusão de curso.ipynb`);
+- `01.códigos/` — notebooks de desenvolvimento:
+  - `01.b Código TCC — Reordenado.ipynb` *(recomendado)*: versão limpa e
+    reordenada em **6 fases (CRISP-DM)**, sem `TensorFlow` ocioso, sem gráficos
+    duplicados e com detecção automática de `BASE_DIR` (Google Drive ou `/content/`);
+  - `01.a Código para desenvolvimento do trabalho de conclusão de curso.ipynb`:
+    versão original de desenvolvimento (mantida como histórico/backup);
 - `02.indicadores/` — CSV de indicadores financeiros e institucionais
   compilados (`02.a Lista dos principais indicadores por instituicao financeira.csv`);
 - `03.framework/` — referências sobre governança de dados e regulação
@@ -92,22 +97,13 @@ Os prefixos numéricos organizam os materiais por etapa:
 - `.vscode/` — configurações locais do editor, ignoradas pelo Git;
 - `LICENSE` — licença MIT do código do notebook.
 
-### Nomes esperados pelo notebook
+### Execução no Google Colab (`01.b`)
 
-O notebook foi desenvolvido no Google Colab e referencia os arquivos com nomes
-fixos em `/content/`, anteriores a esta organização em pastas. Ao enviar os
-arquivos para o Colab, renomeie-os para o nome esperado pelo notebook:
-
-| Arquivo no repositório | Nome usado pelo notebook (`/content/`) |
-| --- | --- |
-| `02.indicadores/02.a Lista dos principais indicadores por instituicao financeira.csv` | `00.b Lista dos principais indicadores por instituicao financeira.csv` |
-| `03.framework/03.a Relatório BCBS Basel Committee on Banking Supervision.pdf` | `02.a Relatório BCBS Basel Committee on Banking Supervision.pdf` |
-| `03.framework/03.b Relatório DAMA Dmbok 2nd Edition.pdf` | `02.b Relatório DAMA Dmbok 2nd Edition.pdf` |
-| `04.reclamacoes/04.d Reclamacoes e irregularidades por instituicao financeira.csv` | `03.d Reclamacoes e irregularidades por instituicao financeira.csv` |
-| `04.reclamacoes/04.e Reclamacoes e quantidades de clientes por instituicao.csv` | `03.e Reclamacoes e quantidades de clientes por instituicao.csv` |
-| `04.reclamacoes/04.g Tabela de irregularidades.csv` | `03.g Tabela de irregularidades.csv` |
-| `05.relatorios/05.01`–`05.35` — relatórios anuais | `04.01`–`04.35` — o notebook busca o padrão `04.*.pdf` |
-| `07.outputs/07.a Relatório Anual Integrado TCC.csv` — saída da análise | gravado pelo notebook como `06.a Relatório Anual Integrado TCC.csv` |
+O notebook `01.b Código TCC — Reordenado.ipynb` usa diretamente os nomes atuais
+dos arquivos do repositório (`02.a`, `03.a`, `03.b`, `04.d`, `04.e`, `04.g` e
+`05.01`–`05.35`) e detecta automaticamente a pasta `Colab Notebooks/Projetos/Dados`
+no Google Drive (com fallback para `/content/`), eliminando a necessidade de
+renomear arquivos manualmente.
 
 ## Trabalho completo
 
